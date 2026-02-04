@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode GitHub Pusher - Sync Your Success</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">v1.0.0 Now Available</div>
+                <h1>LeetCode <span class="accent-text">GitHub Pusher</span></h1>
+                <p class="subtitle">Automatically sync your successful LeetCode submissions to GitHub. Includes
+                    AI-powered explanations and complexity analysis.</p>
+                <div class="cta-group">
+                    <div class="download-wrapper">
+                        <a href="leetcode-github-pusher-extension-main.zip" class="btn btn-primary" id="btn-download">
+                            <svg height="20" viewBox="0 0 16 16" version="1.1" width="20" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M2.75 1h10.5c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0 1 13.25 12H9.06l-2.573 2.573A1.458 1.458 0 0 1 4 13.543V12H2.75A1.75 1.75 0 0 1 1 10.25v-7.5C1 1.784 1.784 1 2.75 1Zm0 1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h4.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25H2.75Z">
+                                </path>
+                            </svg>
+                            Download Extension
+                        </a>
+                        <div class="download-stats">
+                            <span class="pulse-dot"></span>
+                            <span id="download-count-number">...</span> downloads
+                        </div>
+                    </div>
+                    <a href="https://github.com/UditGupta347/leetcode-github-pusher-extension" class="btn btn-secondary">Documentation/GitHub Repo</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="code-window">
+                    <div class="window-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="window-title">two_sum.py</span>
+                    </div>
+                    <div class="window-body">
+                        <pre><code><span class="comment"># Time: O(n) | Space: O(n)</span>
+<span class="keyword">class</span> <span class="class-name">Solution</span>:
+    <span class="keyword">def</span> <span class="function">twoSum</span>(self, nums, target):
+        prevMap = {} <span class="comment"># val : index</span>
+        
+        <span class="keyword">for</span> i, n <span class="keyword">in</span> <span class="builtin">enumerate</span>(nums):
+            diff = target - n
+            <span class="keyword">if</span> diff <span class="keyword">in</span> prevMap:
+                <span class="keyword">return</span> [prevMap[diff], i]
+            prevMap[n] = i
+        <span class="keyword">return</span> []</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="container">
+            <h2>Why Use This Extension?</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon-box">⚡</div>
+                    <h3>Auto-Sync Success</h3>
+                    <p>Forget manual uploads. We detect your successful submissions and push them to GitHub instantly.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">🤖</div>
+                    <h3>AI-Powered Analysis</h3>
+                    <p>Get automatic time & space complexity analysis and detailed explanations added to your code.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">🌍</div>
+                    <h3>Multi-Language</h3>
+                    <p>Supports Python, Java, C++, JavaScript, and every other language LeetCode supports.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-to-use" class="steps-section">
+        <div class="container">
+            <h2>Get Started in 4 Steps</h2>
+            <div class="steps-timeline">
+
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Download & Install</h3>
+                        <p>First, download the source code and load it into your browser.</p>
+                        <div class="step-details">
+                            <ol>
+                                <li>Download the ZIP file.</li>
+                                <li>Open <code>chrome://extensions</code>.</li>
+                                <li>Enable <strong>Developer mode</strong> (top right).</li>
+                                <li>Click <strong>Load unpacked</strong> and select the folder.</li>
+                            </ol>
+                            <div class="step-image-container">
+                                <img src="step1-guide.png" alt="How to load unpacked extension" class="step-image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Prepare GitHub</h3>
+                        <p>You need a specific repository and a token to allow the extension to push code.</p>
+                        <div class="step-details">
+                            <ol>
+                                <li>Create a new repo named <code>leetcode</code>.</li>
+                                <li>Go to <a href="https://github.com/settings/tokens" target="_blank">GitHub Tokens
+                                        (classic)</a>.</li>
+                                <li>Generate a token with <code>repo</code> scope (Full control of private
+                                    repositories).</li>
+                                <li>Set expiration to <strong>no expiry</strong> (recommended).</li>
+                            </ol>
+                            <div class="alert">⚠️ Copy the token immediately!</div>
+                            <div class="step-image-container">
+                                <img src="step2-guide.png" alt="How to make a token" class="step-image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Configure</h3>
+                        <p>Connect the extension to your GitHub account.</p>
+                        <div class="step-details">
+                            <ol>
+                                <li>Click the extension icon 🧩.</li>
+                                <li>Enter your <strong>GitHub Username</strong>.</li>
+                                <li>Paste your <strong>Personal Access Token</strong>.</li>
+                                <li>Add your <a href="https://openrouter.ai/keys" target="_blank">OpenRouter API Key</a>
+                                    (Required).</li>
+                            </ol>
+                            <div class="step-image-container  ext">
+                                <img src="step3-guide.png" alt="extension ui" class="step-image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Solve & Sync</h3>
+                        <p>The fun part! Just solve problems.</p>
+                        <div class="step-details">
+                            <p>Go to any LeetCode problem, submit a solution, and once it's accepted, check your GitHub
+                                repo. It will be there automagically.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Made with ❤️ for LeetCode Grinders.</p>
+            <p><small>Not affiliated with LeetCode or GitHub.</small></p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+
+</html>
